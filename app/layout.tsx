@@ -46,7 +46,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="es-CO" className={inter.variable}>
-      <body className="bg-white font-sans text-ink-title antialiased">
+      <body className={`${inter.className} bg-white text-ink-title antialiased`}>
         {children}
       </body>
     </html>

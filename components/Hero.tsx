@@ -67,7 +67,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: EASE, delay: 0.1 }}
-            className="text-[2.6rem] font-semibold leading-[1.06] tracking-[-0.04em] text-ink-title sm:text-5xl md:text-[3.4rem] lg:text-[3.1rem] xl:text-[3.4rem]"
+            className="text-[2.1rem] font-semibold leading-[1.1] tracking-[-0.035em] text-ink-title sm:text-[2.6rem] md:text-5xl lg:text-[2.5rem] xl:text-[2.75rem]"
           >
             Vende en internet desde{" "}
             <span className="text-gradient-brand">$899.990</span> y recibe tus

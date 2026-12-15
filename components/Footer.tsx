@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Linkedin, Instagram, Github, Mail, MapPin } from "lucide-react";
+import { Linkedin, Instagram, Github, Mail, MapPin, Phone } from "lucide-react";
 import { useSmoothScroll } from "@/lib/hooks/useSmoothScroll";
+import { siteConfig, telLink } from "@/lib/site";
 
 const navGroups = [
   {
@@ -11,7 +12,7 @@ const navGroups = [
     links: [
       { label: "Qué hacemos", href: "#servicios" },
       { label: "Cómo lo hacemos", href: "#proceso" },
-      { label: "Categorías y ciudades", href: "#categorias" },
+      { label: "Sectores y ciudades", href: "#categorias" },
       { label: "Casos de éxito", href: "#casos" },
     ],
   },
@@ -48,25 +49,32 @@ export default function Footer() {
           <div>
             <Link href="/" className="inline-flex transition-opacity hover:opacity-70">
               <Image
-                src="/logo.png"
-                alt="Lumo Ecom"
-                width={120}
-                height={40}
-                className="h-9 w-auto"
+                src="/lumo-ecom-logo.png"
+                alt={siteConfig.name}
+                width={462}
+                height={544}
+                className="h-20 w-auto"
               />
             </Link>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-ink-body">
-              E-commerce a medida para tiendas de repuestos y accesorios de lujo para
-              automóviles. Diseño, desarrollo y acompañamiento.
+              Tiendas online a medida para negocios que venden productos. Diseño,
+              desarrollo y acompañamiento para vender online en serio.
             </p>
 
             <div className="mt-6 space-y-2.5">
               <a
-                href="mailto:hola@lumoecom.com"
+                href={`mailto:${siteConfig.email}`}
                 className="flex items-center gap-2.5 text-sm text-ink-body transition-colors hover:text-gold-700"
               >
                 <Mail className="h-4 w-4 text-ink-muted" />
-                hola@lumoecom.com
+                {siteConfig.email}
+              </a>
+              <a
+                href={telLink}
+                className="flex items-center gap-2.5 text-sm text-ink-body transition-colors hover:text-gold-700"
+              >
+                <Phone className="h-4 w-4 text-ink-muted" />
+                {siteConfig.phoneDisplay}
               </a>
               <p className="flex items-center gap-2.5 text-sm text-ink-body">
                 <MapPin className="h-4 w-4 text-ink-muted" />

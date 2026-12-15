@@ -6,9 +6,10 @@ import { Plus } from "lucide-react";
 import SectionHeader from "./SectionHeader";
 import Reveal, { EASE } from "./Reveal";
 import { useSmoothScroll } from "@/lib/hooks/useSmoothScroll";
-import { plans, formatCOP } from "@/data/plans";
+import { plans, subscriptionPlans, formatCOP } from "@/data/plans";
 
-const price = (id: string) => formatCOP(plans.find((p) => p.id === id)!.price);
+const price = (id: string) =>
+  formatCOP([...plans, ...subscriptionPlans].find((p) => p.id === id)!.price);
 
 const faqs = [
   {
@@ -20,12 +21,16 @@ const faqs = [
     a: `Tenemos tres planes: Catálogo desde ${price("catalogo")} (pago único), Tienda desde ${price("tienda")} y Pro desde ${price("pro")}. El precio final se confirma antes de empezar, según el tamaño del catálogo y las integraciones que necesites, sin costos que aparecen a mitad de camino. En el plan Tienda puedes pagar 50 % de anticipo y el saldo a la entrega. La pasarela de pagos, el hosting y el dominio no están incluidos y los pagas directamente tú.`,
   },
   {
+    q: "¿Qué diferencia hay entre licencia completa y plan mensual?",
+    a: `Con la licencia completa pagas una vez (desde ${price("catalogo")}) y la tienda es tuya. Con el plan mensual no hay una inversión inicial grande: pagas desde ${price("mensual-esencial")} al mes y nosotros alojamos, actualizamos y mantenemos tu tienda. El plan mensual se suma a un costo de mantenimiento que cotizamos según lo que necesites.`,
+  },
+  {
     q: "¿Por qué no simplemente usar Shopify o WooCommerce?",
-    a: "Si vendes pocos productos y tu operación es simple, una plataforma genérica puede ser suficiente y te lo diremos. El e-commerce a medida tiene sentido cuando tu forma de vender no cabe en el molde: precios por tipo de cliente, compatibilidad por marca, modelo y año, inventario en varias sedes, o cuando las comisiones por venta ya te cuestan más que el desarrollo.",
+    a: "Si vendes pocos productos y tu operación es simple, una plataforma genérica puede ser suficiente y te lo diremos. El e-commerce a medida tiene sentido cuando tu forma de vender no cabe en el molde: precios por tipo de cliente, variantes complejas (tallas, colores, compatibilidades), inventario en varias sedes, o cuando las comisiones por venta ya te cuestan más que el desarrollo.",
   },
   {
     q: "¿Quién es dueño del código y de los datos?",
-    a: "Tu empresa. Al cerrar el proyecto entregamos el repositorio, los accesos a la infraestructura y la documentación. No hay dependencia obligatoria con nosotros: si mañana quieres cambiar de proveedor, puedes hacerlo sin perder nada.",
+    a: "Con la licencia completa, tu empresa. Al cerrar el proyecto entregamos el repositorio, los accesos a la infraestructura y la documentación. No hay dependencia obligatoria con nosotros: si mañana quieres cambiar de proveedor, puedes hacerlo sin perder nada.",
   },
   {
     q: "¿Ofrecen mantenimiento después del lanzamiento?",

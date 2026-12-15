@@ -1,39 +1,57 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Play, Pause, PlayCircle } from "lucide-react";
+import { MessageCircle, Tag } from "lucide-react";
 import { useSmoothScroll } from "@/lib/hooks/useSmoothScroll";
 import { EASE } from "./Reveal";
+import { scheduleLink } from "@/lib/site";
 
 export default function Hero() {
   const smoothScroll = useSmoothScroll(72);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(true);
+  // Si la persona pausa tocando el video, no lo reanudamos al volver a verlo.
+  const userPaused = useRef(false);
 
-  // Silencio garantizado (algunos navegadores ignoran el atributo en hidratación)
-  // y respeto por quien pide menos movimiento: el video arranca pausado.
+  // Arranca solo y en silencio. Reproduce mientras está a la vista y se pausa
+  // fuera de pantalla para ahorrar batería y datos en el celular.
   useEffect(() => {
     const v = videoRef.current;
     if (!v) return;
     v.muted = true;
+    v.defaultMuted = true;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      v.pause();
-      setPlaying(false);
-    }
+    const play = () => {
+      if (!userPaused.current) v.play().catch(() => {});
+    };
+    play();
+
+    const io = new IntersectionObserver(
+      ([entry]) => (entry.isIntersecting ? play() : v.pause()),
+      { threshold: 0.25 },
+    );
+    io.observe(v);
+
+    // Algunos móviles bloquean el autoplay hasta el primer toque
+    const onFirstTouch = () => play();
+    window.addEventListener("touchstart", onFirstTouch, { once: true, passive: true });
+
+    return () => {
+      io.disconnect();
+      window.removeEventListener("touchstart", onFirstTouch);
+    };
   }, []);
 
+  // Tocar el video lo pausa o lo reanuda (sin botón visible).
   const toggle = () => {
     const v = videoRef.current;
     if (!v) return;
     if (v.paused) {
-      v.play();
-      setPlaying(true);
+      userPaused.current = false;
+      v.play().catch(() => {});
     } else {
+      userPaused.current = true;
       v.pause();
-      setPlaying(false);
     }
   };
 
@@ -42,7 +60,7 @@ export default function Hero() {
       {/* Halo de acento detrás del titular */}
       <div className="pointer-events-none absolute -top-40 left-0 h-[420px] w-[620px] rounded-full bg-gold-100/50 blur-[130px]" />
 
-      <div className="relative mx-auto grid max-w-[84rem] items-center gap-16 px-6 lg:grid-cols-[minmax(0,28rem)_minmax(0,1fr)] lg:gap-12">
+      <div className="relative mx-auto grid max-w-[84rem] items-center gap-16 px-6 lg:grid-cols-[minmax(0,30rem)_minmax(0,1fr)] lg:gap-12">
         {/* ── Columna de texto ── */}
         <div>
           <motion.h1
@@ -51,9 +69,9 @@ export default function Hero() {
             transition={{ duration: 0.8, ease: EASE, delay: 0.1 }}
             className="text-[2.1rem] font-semibold leading-[1.1] tracking-[-0.035em] text-ink-title sm:text-[2.6rem] md:text-5xl lg:text-[2.5rem] xl:text-[2.75rem]"
           >
-            Lleva tu negocio de repuestos a internet desde{" "}
-            <span className="text-gradient-brand">$899.990</span> y empieza a recibir
-            pedidos esta semana.
+            Vende en internet desde{" "}
+            <span className="text-gradient-brand">$899.990</span> y recibe tus
+            primeros pedidos esta semana.
           </motion.h1>
 
           <motion.p
@@ -62,9 +80,10 @@ export default function Hero() {
             transition={{ duration: 0.8, ease: EASE, delay: 0.2 }}
             className="mt-6 max-w-xl text-lg leading-relaxed text-ink-body"
           >
-            E-commerce a medida para tiendas de repuestos y accesorios de lujo para
-            automóviles en Bucaramanga, Cúcuta, Medellín y Bogotá. Buscador por
-            vehículo, inventario real y pagos locales.
+            Diseñamos y lanzamos tu tienda online con pagos locales, inventario real y
+            envíos, para que tus clientes compren a cualquier hora y tú dejes de
+            atender pedidos uno a uno por WhatsApp. Sin plantillas genéricas ni
+            letra pequeña.
           </motion.p>
 
           {/* CTAs */}
@@ -75,22 +94,34 @@ export default function Hero() {
             className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
           >
             <a
-              href="#agendar"
-              onClick={(e) => smoothScroll(e, "#agendar")}
+              href={scheduleLink}
+              target="_blank"
+              rel="noopener noreferrer"
               className="group inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-carbon-950 px-6 py-3.5 text-[15px] font-semibold text-white shadow-brand xl:px-7 xl:text-base transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] hover:bg-carbon-800 hover:shadow-brand-lg active:scale-[0.99]"
             >
-              Agenda una Demo
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              <MessageCircle className="h-[18px] w-[18px] text-gold-400" />
+              Agenda tu demo gratis
             </a>
 
             <a
-              href="#proceso"
-              onClick={(e) => smoothScroll(e, "#proceso")}
+              href="#planes"
+              onClick={(e) => smoothScroll(e, "#planes")}
               className="group inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-line bg-white px-6 py-3.5 text-[15px] font-semibold text-ink-title xl:px-7 xl:text-base transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-200 hover:bg-gold-50 hover:text-gold-700"
             >
-              <PlayCircle className="h-[18px] w-[18px] text-ink-muted transition-colors duration-300 group-hover:text-gold-700" />
-              Ver cómo funciona
+              <Tag className="h-[18px] w-[18px] text-ink-muted transition-colors duration-300 group-hover:text-gold-700" />
+              Ver planes
             </a>
+          </motion.div>
+
+          {/* Prueba y reducción de riesgo */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: EASE, delay: 0.4 }}
+          >
+            <p className="mt-4 text-[13px] text-ink-muted">
+              Respuesta en menos de 24 horas · Sin compromiso
+            </p>
           </motion.div>
         </div>
 
@@ -129,12 +160,12 @@ export default function Hero() {
               <span className="h-2.5 w-2.5 rounded-full bg-slate-200" />
               <div className="ml-2 flex h-5 flex-1 items-center rounded-full bg-surface-soft px-3">
                 <span className="text-[9px] font-medium tracking-wide text-ink-muted">
-                  tutiendadeautos.com/admin
+                  tutienda.com/admin
                 </span>
               </div>
             </div>
 
-            {/* Demo del dashboard: sin audio, en bucle, sin controles nativos */}
+            {/* Demo del dashboard: arranca sola, sin audio y en bucle */}
             <div className="relative overflow-hidden rounded-xl border border-line bg-surface-soft">
               <video
                 ref={videoRef}
@@ -144,9 +175,10 @@ export default function Hero() {
                 muted
                 loop
                 playsInline
-                preload="metadata"
+                preload="auto"
                 poster="/videosDemo/demoDashboard-poster.webp"
-                className="block h-auto w-full"
+                onClick={toggle}
+                className="block h-auto w-full cursor-pointer"
                 aria-label="Demostración del panel de administración: inventario, pedidos y clientes en tiempo real"
               >
                 {/* WebM primero: quien soporte VP9 descarga el archivo más liviano */}
@@ -154,20 +186,6 @@ export default function Hero() {
                 <source src="/videosDemo/demoDashboard.mp4" type="video/mp4" />
               </video>
             </div>
-
-            {/* Píldora flotante: control real de reproducción */}
-            <button
-              onClick={toggle}
-              aria-pressed={!playing}
-              className="group absolute left-1/2 top-1/2 inline-flex -translate-x-1/2 -translate-y-1/2 items-center justify-center gap-2.5 rounded-full bg-ink-title px-5 py-3 text-sm font-semibold text-white shadow-lift transition-all duration-300 hover:-translate-y-[calc(50%+2px)] hover:scale-[1.03] active:scale-[0.98]"
-            >
-              {playing ? (
-                <Pause className="h-4 w-4 fill-white" />
-              ) : (
-                <Play className="h-4 w-4 fill-white" />
-              )}
-              {playing ? "Pausar demo" : "Ver demo"}
-            </button>
           </div>
         </motion.div>
       </div>

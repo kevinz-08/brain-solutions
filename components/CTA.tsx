@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Check, Mail } from "lucide-react";
 import Reveal, { EASE } from "./Reveal";
+import { siteConfig, scheduleLink, mailtoLink, telLink } from "@/lib/site";
 
 const bullets = [
   "30 minutos, sin costo y sin compromiso",
@@ -31,7 +32,7 @@ export default function CTA() {
               >
                 Hablemos de la tienda
                 <br />
-                que tu catálogo necesita.
+                que tu negocio necesita.
               </motion.h2>
 
               <motion.p
@@ -41,7 +42,7 @@ export default function CTA() {
                 transition={{ duration: 0.75, ease: EASE, delay: 0.18 }}
                 className="mt-5 max-w-lg text-base leading-relaxed text-white/70 md:text-lg"
               >
-                Cuéntanos qué repuestos o accesorios vendes y cómo los vendes hoy. Salimos de la llamada
+                Cuéntanos qué vendes y cómo lo vendes hoy. Salimos de la llamada
                 con un diagnóstico honesto: incluso si lo que necesitas no es un
                 desarrollo a medida, te lo diremos.
               </motion.p>
@@ -54,7 +55,7 @@ export default function CTA() {
                 className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
               >
                 <a
-                  href="https://cal.com/"
+                  href={scheduleLink}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group inline-flex items-center justify-center gap-2 rounded-full bg-gold-400 px-7 py-4 text-base font-semibold text-carbon-950 transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] hover:bg-gold-300 hover:shadow-[0_18px_40px_-12px_rgba(216,184,102,0.45)] active:scale-[0.99]"
@@ -63,13 +64,23 @@ export default function CTA() {
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
                 <a
-                  href="mailto:hola@lumoecom.com"
+                  href={mailtoLink("Quiero información sobre una tienda online")}
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-7 py-4 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/10"
                 >
                   <Mail className="h-4 w-4" />
                   Escribir por correo
                 </a>
               </motion.div>
+
+              <p className="mt-6 text-sm text-white/60">
+                O llámanos al{" "}
+                <a
+                  href={telLink}
+                  className="font-semibold text-gold-300 underline decoration-gold-300/40 underline-offset-4 transition-colors hover:decoration-gold-300"
+                >
+                  {siteConfig.phoneDisplay}
+                </a>
+              </p>
             </div>
 
             {/* Tarjeta de qué incluye la llamada */}

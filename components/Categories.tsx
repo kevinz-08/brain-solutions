@@ -2,35 +2,35 @@
 
 import { motion } from "framer-motion";
 import {
-  Wrench,
-  Gem,
-  Gauge,
-  CircleDot,
+  Shirt,
   Sparkles,
-  Volume2,
-  Lightbulb,
-  Armchair,
-  ShieldCheck,
+  Wrench,
+  Cpu,
+  Home,
+  Gem,
+  Dumbbell,
+  PawPrint,
+  Coffee,
   MapPin,
 } from "lucide-react";
 import Reveal, { staggerParent, staggerChild } from "./Reveal";
 
 const categories = [
-  { icon: Wrench, label: "Repuestos y autopartes", note: "Búsqueda por marca, modelo y año" },
-  { icon: Gem, label: "Accesorios de lujo", note: "Piezas premium y ediciones limitadas" },
-  { icon: Gauge, label: "Performance y tuning", note: "Kits, ECU, escapes y suspensión" },
-  { icon: CircleDot, label: "Rines y llantas", note: "Medidas, offsets y compatibilidad" },
-  { icon: Sparkles, label: "Detailing y cuidado", note: "Kits, combos y recompra" },
-  { icon: Volume2, label: "Audio y multimedia", note: "Equipos por tipo de vehículo" },
-  { icon: Lightbulb, label: "Iluminación", note: "LED, xenón y farolas a medida" },
-  { icon: Armchair, label: "Interiores y tapicería", note: "Personalización a pedido" },
-  { icon: ShieldCheck, label: "Seguridad y GPS", note: "Instalación y garantía incluidas" },
+  { icon: Shirt, label: "Moda y calzado", note: "Tallas, colores y variantes" },
+  { icon: Sparkles, label: "Belleza y maquillaje", note: "Tonos, kits y fidelización" },
+  { icon: Wrench, label: "Motos y autopartes", note: "Búsqueda por compatibilidad" },
+  { icon: Cpu, label: "Tecnología", note: "Fichas técnicas y comparadores" },
+  { icon: Home, label: "Hogar y decoración", note: "Alto ticket y mucha fotografía" },
+  { icon: Gem, label: "Joyería y accesorios", note: "Personalización a pedido" },
+  { icon: Dumbbell, label: "Deporte y fitness", note: "Combos y planes" },
+  { icon: PawPrint, label: "Mascotas", note: "Compra recurrente automatizada" },
+  { icon: Coffee, label: "Alimentos y bebidas", note: "Entregas por zona" },
 ];
 
 const cities = ["Bucaramanga", "Cúcuta", "Medellín", "Bogotá"];
 
 const marquee = [
-  "Búsqueda por marca, modelo y año",
+  "Variantes: talla, color y tono",
   "Pagos con PSE y Nequi",
   "Pago contra entrega",
   "Cotización por WhatsApp",
@@ -78,17 +78,15 @@ export default function Categories() {
         <div className="mx-auto max-w-3xl text-center">
           <Reveal>
             <h2 className="mt-6 text-[2rem] font-extrabold leading-[1.05] tracking-[-0.04em] text-ink-title sm:text-4xl md:text-5xl">
-              Hechos para quien vende
+              Si vendes productos,
               <br className="hidden sm:block" />{" "}
-              <span className="text-gradient-brand">todo lo que mueve un automóvil</span>
+              <span className="text-gradient-brand">podemos llevarlos a la web</span>
             </h2>
           </Reveal>
 
           <Reveal delay={0.16}>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-ink-body md:text-lg">
-              Trabajamos con tiendas de repuestos y accesorios de lujo para automóviles que
-              ya venden en mostrador y quieren llevar esa operación a la web con orden, no
-              solo con un catálogo bonito.
+              Trabajamos con negocios que ya venden en mostrador, por redes o por WhatsApp y quieren llevar esa operación a la web con orden, no solo con un catálogo bonito.
             </p>
           </Reveal>
         </div>

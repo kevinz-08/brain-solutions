@@ -1,6 +1,6 @@
 # Lumo Ecom — Landing Page
 
-Landing page de **Lumo Ecom**: sitios web e-commerce a medida para tiendas de repuestos y accesorios de lujo para automóviles en Bucaramanga, Cúcuta, Medellín y Bogotá.
+Landing page de **Lumo Ecom**: tiendas online (e-commerce) a medida para negocios de cualquier sector que venden productos: moda, belleza, motos, tecnología, hogar y más. Atendemos desde Bucaramanga, Cúcuta, Medellín y Bogotá.
 
 Hoja de ruta, posicionamiento y paleta de color: ver [PLAN.md](PLAN.md).
 

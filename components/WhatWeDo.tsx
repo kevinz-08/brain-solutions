@@ -22,13 +22,13 @@ import DeviceShowcase from "./DeviceShowcase";
 const items = [
   {
     icon: Search,
-    title: "Encuentra la pieza exacta por vehículo",
-    body: "Selector de marca, modelo y año (o placa) para que el cliente vea solo lo que le sirve a su carro. Menos devoluciones y menos \"¿esto le queda a mi carro?\" por WhatsApp.",
+    title: "Que tus clientes encuentren todo en segundos",
+    body: "Búsqueda inteligente y filtros por categoría, marca, talla, color o cualquier atributo de tu catálogo. Menos dudas y menos \"¿tienes esto en…?\" por WhatsApp.",
   },
   {
     icon: Palette,
-    title: "Una vitrina a la altura de lo que vendes",
-    body: "Diseño propio sobre tu marca, con fotografía grande y fichas técnicas claras. Una tienda de accesorios de lujo no puede verse como una plantilla genérica.",
+    title: "Una vitrina a la altura de tu marca",
+    body: "Diseño propio sobre tu marca, con fotografía grande y fichas claras. Vendas lo que vendas, tu tienda no puede verse como una plantilla genérica.",
   },
   {
     icon: Gauge,
@@ -43,7 +43,7 @@ const items = [
   {
     icon: MessageCircle,
     title: "Cotización y WhatsApp donde se necesita",
-    body: "Piezas de alto valor o por pedido pueden cotizarse con un clic y llegar directo a tu asesor, con el vehículo y la referencia ya especificados.",
+    body: "Productos de alto valor o por pedido pueden cotizarse con un clic y llegar directo a tu asesor, con la referencia ya especificada.",
   },
   {
     icon: Lock,
@@ -54,13 +54,13 @@ const items = [
 
 const comparison = {
   generic: [
-    "Sin búsqueda real por marca, modelo y año",
+    "Búsqueda y filtros limitados",
     "Comisión por cada venta que haces",
     "Funciones clave detrás de apps de pago",
     "Rendimiento limitado por el tema",
   ],
   custom: [
-    "Compatibilidad por vehículo en cada pieza",
+    "Filtros y variantes pensados para tu catálogo",
     "Cero comisiones sobre tus ventas",
     "Cada función hecha para tu operación",
     "Catálogo grande que carga en menos de 2 s",
@@ -134,10 +134,10 @@ export default function WhatWeDo() {
           title={
             <>
               Construimos la tienda que
-              <br className="hidden sm:block" /> tu catálogo automotriz necesita
+              <br className="hidden sm:block" /> tu negocio realmente necesita
             </>
           }
-          description="Un catálogo de repuestos no cabe en una plantilla. Un e-commerce a medida se construye alrededor de tus marcas, tus compatibilidades y tu forma de vender."
+          description="Una plantilla te acomoda a su molde. Un e-commerce a medida se construye alrededor de tu catálogo, tus clientes y tu forma de vender."
         />
 
         {/* Recorrido escalonado: izquierda / derecha alternadas con desfase */}

@@ -10,13 +10,15 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://lumoecom.com"),
-  title: "Lumo Ecom — E-commerce a medida para repuestos y lujo automotriz",
+  title: "Lumo Ecom — Tiendas online a medida para vender más",
   description:
-    "Creamos tiendas online a medida para repuestos y accesorios de lujo para automóviles en Bucaramanga, Cúcuta, Medellín y Bogotá. Búsqueda por vehículo, pagos locales e inventario real.",
+    "Creamos tiendas online a medida para negocios de moda, belleza, motos, tecnología y más en Bucaramanga, Cúcuta, Medellín y Bogotá. Pagos locales, inventario real y pedidos desde la primera semana.",
   keywords: [
-    "tienda online repuestos para carros",
-    "e-commerce autopartes",
-    "página web accesorios para carros",
+    "tienda online a medida",
+    "desarrollo e-commerce Colombia",
+    "crear tienda virtual",
+    "página web para vender online",
+    "agencia e-commerce",
     "desarrollo e-commerce Bucaramanga",
     "desarrollo e-commerce Cúcuta",
     "desarrollo e-commerce Medellín",
@@ -24,9 +26,9 @@ export const metadata: Metadata = {
     "Next.js e-commerce",
   ],
   openGraph: {
-    title: "Lumo Ecom — E-commerce a medida para repuestos y lujo automotriz",
+    title: "Lumo Ecom — Tiendas online a medida para vender más",
     description:
-      "Tu tienda de repuestos o accesorios de lujo merece algo mejor que una plantilla genérica. Diseñamos e-commerce a medida en Bucaramanga, Cúcuta, Medellín y Bogotá.",
+      "Tu negocio merece algo mejor que una plantilla genérica. Diseñamos e-commerce a medida con pagos locales e inventario real, desde $899.990.",
     type: "website",
     locale: "es_CO",
     siteName: "Lumo Ecom",

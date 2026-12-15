@@ -35,6 +35,8 @@ const projects: Project[] = [
     headline: "Del catálogo en PDF a datos que se pueden leer",
     body: "Todo su catálogo vivía en un PDF. Desarrollamos un software a medida con métricas exactas y un manejo del dato ordenado: cada producto, cada venta y cada movimiento en un mismo lugar.",
     tags: ["Métricas exactas", "Gestión de datos"],
+    desktopSrc: "/imagesDemo/luxtimee-desktop.webp",
+    mobileSrc: "/imagesDemo/luxtimee-mobile.webp",
     status: "En despliegue",
   },
   {
